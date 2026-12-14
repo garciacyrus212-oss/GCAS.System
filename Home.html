@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCAS - Guidance Counseling Appointment System</title>
+<style>
+  :root{
+    --green-900:#123822;
+    --green-800:#1c4a2c;
+    --green-700:#2e6b3e;
+    --green-600:#3d7a4c;
+    --green-100:#e7f0e6;
+    --cream:#f7f6f1;
+    --gold:#c9a24b;
+    --text-dark:#1f2a22;
+    --text-muted:#5b6a5f;
+    --white:#ffffff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Roboto, -apple-system, sans-serif;
+    color:var(--text-dark);
+    background:var(--cream);
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+/* HEADER */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 40px;
+    background:var(--white);
+    border-bottom:1px solid #e6e2d6;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand .logo{
+    width:80px; height:70px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #2e6b3e, #123822);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+    font-size:11px; font-weight:700;
+    text-align:center;
+    border:2px solid var(--gold);
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  .brand-text h1{
+    font-size:26px;
+    color:var(--green-800);
+    letter-spacing:0.5px;
+  }
+  .brand-text p{
+    font-size:12.5px;
+    color:var(--text-muted);
+    line-height:1.3;
+    max-width:220px;
+  }
+
+  /* NAV & NAVIGATION LINKS */
+  nav ul{
+    display:flex;
+    gap:36px;
+  }
+  .nav-link {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:14px;
+    font-weight:500;
+    color:var(--text-dark);
+    cursor:pointer;
+    transition: color 0.2s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color:var(--green-700);
+  }
+  .nav-link.active::after{
+    content:"";
+    width:22px;
+    height:2px;
+    background:var(--green-700);
+    border-radius:2px;
+  }
+  .nav-link svg{width:20px; height:20px;}
+
+  /*LOG OUT*/
+  
+  .logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #1c4a2c; /* Gamit ang dark green theme ng GCAS */
+  color: #ffffff;
+  padding: 9px 20px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  background-color: #a32a2a; /* Nagiging kulay pula kapag in-hover para sa logout feedback */
+  box-shadow: 0 4px 10px rgba(163, 42, 42, 0.25);
+  transform: translateY(-1px);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+.logout-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+  /* MODAL STYLES */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(20px);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .modal-box {
+  transform: translateY(0);
+}
+
+.modal-icon {
+  width: 50px;
+  height: 50px;
+  background: #fdf2f2;
+  color: #a32a2a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px auto;
+}
+
+.modal-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modal-box h3 {
+  font-size: 18px;
+  color: #1c4a2c;
+  margin-bottom: 8px;
+}
+
+.modal-box p {
+  font-size: 13.5px;
+  color: #5b6a5f;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 10px 16px;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  flex: 1;
+  padding: 10px 16px;
+  background: #a32a2a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirm:hover {
+  background: #822020;
+}
+
+  
+/* RESPONSIVE LAYOUT PARA SA RESPONSIVE PREVIEW / MOBILE */
+@media (max-width: 850px) {
+  header {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+  }
+
+  header nav {
+    width: 100%;
+    margin: 0;
+  }
+
+  header nav ul {
+    justify-content: space-around;
+    width: 100%;
+    gap: 8px;
+  }
+
+  .nav-link {
+    font-size: 11px;
+  }
+}
+
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:70px 40px 60px;
+    overflow:hidden;
+    background:
+      linear-gradient(120deg, rgba(18,56,34,0.94) 0%, rgba(18,56,34,0.55) 42%, rgba(18,56,34,0.25) 68%),
+      url('background.jpeg');
+    background-size:cover;
+    background-position:center;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:url('Background2.jpeg');
+    opacity:0.4;
+    pointer-events:none;
+  }
+  .hero-inner{
+    position:relative;
+    max-width:760px;
+  }
+  .eyebrow{
+    color:var(--gold);
+    font-size:17px;
+    font-weight:600;
+    margin-bottom:6px;
+  }
+  .hero h2{
+    font-size:44px;
+    line-height:1.15;
+    color:var(--white);
+    font-weight:800;
+    margin-bottom:22px;
+  }
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:22px;
+  }
+  .divider .line{
+    height:2px;
+    width:180px;
+    background:linear-gradient(to right, var(--gold), transparent);
+  }
+  .divider .dot{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--gold);
+  }
+  .hero p.sub{
+    color:#eef3ea;
+    font-size:16.5px;
+    line-height:1.6;
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:16px;
+  }
+  .btn-primary{
+    background:var(--green-800);
+    color:var(--white);
+    padding:14px 26px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:2px solid var(--green-800);
+    cursor:pointer;
+  }
+  .btn-secondary{
+    background:transparent;
+    color:var(--white);
+    padding:14px 26px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:15px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    border:2px solid rgba(255,255,255,0.5);
+    cursor:pointer;
+  }
+  .btn-primary svg, .btn-secondary svg{width:18px; height:18px;}
+
+  /* CONTENT WRAPPER */
+  .content-wrap{
+    display:grid;
+    grid-template-columns:2.3fr 1fr;
+    gap:34px;
+    padding:56px 40px 0;
+    max-width:1500px;
+    margin:0 auto;
+  }
+  .section-title{
+    text-align:center;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:16px;
+    margin-bottom:34px;
+    scroll-margin-top: 100px;
+  }
+  .section-title h3{
+    font-size:26px;
+    color:var(--green-800);
+    font-weight:700;
+  }
+  .section-title .line{
+    width:60px; height:2px;
+    background:var(--gold);
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+  }
+  .card{
+    background:var(--white);
+    border:1px solid #e5e2d5;
+    border-radius:10px;
+    padding:28px 20px;
+    text-align:center;
+  }
+  .card .icon{
+    width:56px; height:56px;
+    border-radius:50%;
+    background:var(--green-100);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:0 auto 16px;
+  }
+  .card .icon svg{width:26px; height:26px; stroke:var(--green-700);}
+  .card h4{
+    font-size:16px;
+    margin-bottom:8px;
+    color:var(--text-dark);
+  }
+  .card p{
+    font-size:13.5px;
+    color:var(--text-muted);
+    line-height:1.5;
+  }
+
+  /* INFO BAR */
+  .info-bar{
+    margin-top:30px;
+    background:var(--green-100);
+    border-radius:10px;
+    padding:22px 30px;
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:20px;
+    scroll-margin-top: 100px;
+  }
+  .info-item{
+    display:flex;
+    gap:12px;
+    align-items:flex-start;
+  }
+  .info-item .icon-round{
+    width:22px; height:22px;
+    color:var(--green-700);
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .info-item strong{
+    display:block;
+    font-size:14px;
+    margin-bottom:3px;
+  }
+  .info-item span{
+    font-size:13px;
+    color:var(--text-muted);
+    line-height:1.4;
+  }
+
+  /* ANNOUNCEMENTS SIDEBAR */
+  .announcements{
+    background:var(--white);
+    border-radius:10px;
+    overflow:hidden;
+    border:1px solid #e5e2d5;
+    height:fit-content;
+    scroll-margin-top: 100px;
+  }
+  .announcements .header-bar{
+    background:var(--green-800);
+    color:var(--white);
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:700;
+    font-size:15.5px;
+  }
+  .announcements .header-bar svg{width:18px; height:18px;}
+  .announce-list{
+    padding:18px 20px;
+  }
+  .announce-item{
+    display:flex;
+    gap:10px;
+    padding:14px 0;
+    border-bottom:1px solid #eee;
+  }
+  .announce-item:last-of-type{
+    border-bottom:none;
+  }
+  .announce-item .bullet{
+    width:8px; height:8px;
+    border-radius:50%;
+    background:var(--green-600);
+    margin-top:7px;
+    flex-shrink:0;
+  }
+  .announce-item h5{
+    font-size:14.5px;
+    margin-bottom:4px;
+  }
+  .announce-item p{
+    font-size:13px;
+    color:var(--text-muted);
+    line-height:1.45;
+    margin-bottom:5px;
+  }
+  .announce-item time{
+    font-size:12px;
+    color:#9aa39c;
+  }
+  .view-all{
+    display:block;
+    padding:6px 20px 18px;
+    color:var(--green-700);
+    font-weight:600;
+    font-size:13.5px;
+  }
+
+  /* FOOTER */
+  footer{
+    margin-top:56px;
+    background:var(--green-800);
+    color:var(--white);
+    padding:20px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:13.5px;
+  }
+  .socials{
+    display:flex;
+    gap:14px;
+  }
+  .socials .icon-circle{
+    width:32px; height:32px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .socials svg{width:15px; height:15px;}
+
+  @media (max-width:1000px){
+    .content-wrap{grid-template-columns:1fr;}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .info-bar{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .hero h2{font-size:clamp(28px,5vw,36px);}
+  }
+
+  /* Phone and tablet support */
+  .menu-toggle { display: none; }
+
+  @media (max-width:1000px) {
+    .content-wrap { grid-template-columns: 1fr; }
+    .cards { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .info-bar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .hero h2 { font-size: clamp(28px,5vw,36px); }
+  }
+
+  @media (max-width:700px) {
+    header {
+      position: sticky;
+      top: 0;
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+    .brand { gap: 10px; min-width: 0; flex: 1 1 auto; }
+    .brand .logo { width: 48px; height: 48px; }
+    .brand-text h1 { font-size: 21px; }
+    .brand-text p { font-size: 10.5px; max-width: 210px; }
+    .menu-toggle {
+      display: flex;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      padding: 10px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid #e5e2d5;
+      border-radius: 10px;
+      background: var(--green-100);
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 21px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: var(--green-800);
+      transition: transform .2s ease, opacity .2s ease;
+    }
+    .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7.5px) rotate(45deg); }
+    .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+    .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+    header nav {
+      display: none !important;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 12px;
+      right: 12px;
+      width: auto;
+      margin: 0;
+      padding: 8px;
+      background: #ffffff;
+      border: 1px solid #e5e2d5;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(18,56,34,.18);
+      overflow: visible;
+      z-index: 1000;
+    }
+    header nav.open { display: block !important; }
+    header nav ul {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      width: 100%;
+    }
+    .nav-link {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .nav-link.active { background: var(--green-100); }
+    .nav-link.active::after { display: none; }
+    .nav-link svg { width: 20px; height: 20px; flex: 0 0 20px; }
+    .logout-btn {
+      order: 4;
+      display: inline-flex;
+      align-self: stretch;
+      width: 100%;
+      min-height: 44px;
+      justify-content: center;
+      margin-top: 0;
+    }
+    .hero { padding: 42px 20px 38px; }
+    .hero h2 { font-size: clamp(27px, 7vw, 36px); }
+    .eyebrow { font-size: 15px; }
+    .hero p.sub { font-size: 15px; }
+    .hero-ctas { flex-direction: column; align-items: stretch; gap: 10px; }
+    .btn-primary, .btn-secondary { justify-content: center; padding: 13px 16px; }
+    .content-wrap { display: grid; grid-template-columns: minmax(0,1fr); gap: 24px; padding: 32px 16px 0; }
+    .cards { grid-template-columns: minmax(0,1fr); gap: 12px; }
+    .card { padding: 22px 16px; }
+    .info-bar { grid-template-columns: minmax(0,1fr); padding: 18px; gap: 18px; }
+    .section-title { gap: 10px; margin-bottom: 22px; }
+    .section-title h3 { font-size: 21px; }
+    .section-title .line { width: 28px; flex-shrink: 0; }
+    .announcements .header-bar { padding: 14px 16px; }
+    .announce-list { padding: 12px 16px; }
+    footer { margin-top: 36px; padding: 20px 16px; flex-direction: column; align-items: flex-start; gap: 14px; }
+    footer p { line-height: 1.5; }
+  }
+  @media (max-width:380px) {
+    .brand .logo { width: 44px; height: 44px; }
+    .brand-text h1 { font-size: 20px; }
+    .hero { padding-left: 16px; padding-right: 16px; }
+    .content-wrap { padding-left: 12px; padding-right: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">
+      <img src="Logo.png" alt="Logo" style="width:100%; height:100%; object-fit:cover;">
+    </div>
+    <div class="brand-text">
+      <h1>GCAS</h1>
+      <p>Guidance Counseling Appointment System</p>
+    </div>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" type="button"
+          aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"
+          onclick="var n=document.getElementById('mainNav'); var opened=n.classList.toggle('open'); this.setAttribute('aria-expanded', opened ? 'true' : 'false'); this.setAttribute('aria-label', opened ? 'Close navigation menu' : 'Open navigation menu');">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="mainNav">
+    <ul>
+      <li>
+        <a href="Home.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="AppointmentGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+          Appointment
+        </a>
+      </li>
+      <li>
+        <a href="AnnouncementsGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11 13v5a2 2 0 0 0 4 0v-2"/></svg>
+          Announcements
+        </a>
+      </li>
+      <li>
+        <a href="AboutGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          About
+        </a>
+      </li>
+      <li>
+        <a href="ContactGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          Contact
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <button class="logout-btn" id="logoutBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <polyline points="16 17 21 12 16 7"></polyline>
+      <line x1="21" y1="12" x2="9" y2="12"></line>
+    </svg>
+    Log Out
+  </button>
+</header>
+
+
+<!-- HOME SECTION -->
+<section id="home" class="hero">
+  <div class="hero-inner">
+    <p class="eyebrow">Welcome to</p>
+    <h2>Guidance Counseling<br>Appointment System</h2>
+    <div class="divider">
+      <span class="line"></span>
+      <span class="dot"></span>
+      <span class="line" style="background:linear-gradient(to left, var(--gold), transparent);"></span>
+    </div>
+    <p class="sub">A secure, confidential, and convenient platform for students to schedule guidance counseling appointments.</p>
+    <div class="hero-ctas">
+      <a href="AppointmentGCAS.html" class="btn-primary" id="bookBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        Book an Appointment
+      </a>
+      <a href="AboutGCAS.html" class="btn-secondary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M12 16v-4"/></svg>
+        Learn More
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN CONTENT SECTION -->
+<div class="content-wrap">
+  <div>
+    <!-- ABOUT SECTION -->
+    <div id="about" class="section-title">
+      <span class="line"></span>
+      <h3>Why Choose GCAS?</h3>
+      <span class="line"></span>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h4>Confidential & Secure</h4>
+        <p>Your information is kept private and protected.</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        </div>
+        <h4>Easy Scheduling</h4>
+        <p>Book your appointment anytime, anywhere.</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.5 3-6 7-6"/><path d="M16 9h.01M14 12h5a2 2 0 0 1 2 2v1a4 4 0 0 1-4 4h-1"/></svg>
+        </div>
+        <h4>Guidance Support</h4>
+        <p>Connect with our guidance team for the support you need.</p>
+      </div>
+      <div class="card">
+        <div class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        </div>
+        <h4>Timely & Efficient</h4>
+        <p>Receive updates and reminders for your appointments.</p>
+      </div>
+    </div>
+
+    <!-- CONTACT & INFO BAR SECTION -->
+    <div id="contact" class="info-bar">
+      <div class="info-item">
+        <svg class="icon-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <div>
+          <strong>Sto. Niño National High School</strong>
+          <span>Agricultores Street, Barangay Sto. Niño, Marikina City.</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <svg class="icon-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        <div>
+          <strong>Office Hours</strong>
+          <span>Mon - Fri: 7:30 AM - 4:30 PM (Except Holidays)</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <svg class="icon-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+        <div>
+          <strong>Contact Us</strong>
+          <span>(02) 8646-5123<br>0921-234-5678</span>
+        </div>
+      </div>
+      <div class="info-item">
+        <svg class="icon-round" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+        <div>
+          <strong>Email Us</strong>
+          <span>guidance.stonino.nhs@deped.gov.ph</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ANNOUNCEMENTS SIDEBAR -->
+  <aside id="announcements" class="announcements">
+    <div class="header-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11 13v5a2 2 0 0 0 4 0v-2"/></svg>
+      Latest Announcements
+    </div>
+    <div class="announce-list">
+      <div class="announce-item">
+        <span class="bullet"></span>
+        <div>
+          <h5>Guidance Week 2026</h5>
+          <p>Join us every Monday to Friday for any Concern.</p>
+        </div>
+      </div>
+      <div class="announce-item">
+        <span class="bullet"></span>
+        <div>
+          <h5>New Office Hours</h5>
+          <p>The Guidance Office is now open Monday to Friday, 7:30 AM – 4:30 PM.</p>
+        </div>
+      </div>
+    </div>
+    <a href="AnnouncementsGCAS.html" class="view-all">View all announcements →</a>
+  </aside>
+</div>
+
+<footer>
+  <p>© 2026 Guidance Counseling Appointment System (GCAS) | Sto. Niño National High School</p>
+  <div class="socials">
+    <span class="icon-circle">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+    </span>
+    <span class="icon-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+    </span>
+  </div>
+</footer>
+
+
+<!-- Logout confirmation modal -->
+<div class="modal-overlay" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+  <div class="modal-box">
+    <div class="modal-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+    </div>
+    <h3 id="logoutTitle">Log out of GCAS?</h3>
+    <p>Are you sure you want to log out of your account?</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-cancel" id="cancelLogout">Cancel</button>
+      <button type="button" class="btn-confirm" id="confirmLogout">Log Out</button>
+    </div>
+  </div>
+</div>
+
+<script>
+
+ /*Log out*/
+   const logoutBtn = document.getElementById('logoutBtn');
+   const logoutModal = document.getElementById('logoutModal');
+   const cancelLogout = document.getElementById('cancelLogout');
+   const confirmLogout = document.getElementById('confirmLogout');
+
+if (logoutBtn && logoutModal && cancelLogout && confirmLogout) {
+  logoutBtn.addEventListener('click', function(e) {
+    e.preventDefault();
+    logoutModal.classList.add('active');
+  });
+
+  cancelLogout.addEventListener('click', function() {
+    logoutModal.classList.remove('active');
+  });
+
+  confirmLogout.addEventListener('click', function() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = 'Log in GCAS.html';
+  });
+
+  logoutModal.addEventListener('click', function(e) {
+    if (e.target === logoutModal) {
+      logoutModal.classList.remove('active');
+    }
+  });
+}
+  
+  document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener('click', () => {
+        const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+        menuToggle.setAttribute('aria-expanded', String(!isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Open navigation menu' : 'Close navigation menu');
+        mainNav.classList.toggle('open', !isOpen);
+      });
+
+      mainNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mainNav.classList.remove('open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+          menuToggle.setAttribute('aria-label', 'Open navigation menu');
+        });
+      });
+    }
+
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section, .content-wrap > div > div, .announcements');
+
+    // Tab switching on click
+    navLinks.forEach(link => {
+      link.addEventListener('click', function(e) {
+        navLinks.forEach(item => item.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Auto update active tab when scrolling
+    window.addEventListener('scroll', () => {
+      let currentSection = '';
+
+      sections.forEach(section => {
+        const sectionTop = section.offsetTop - 120;
+        const sectionHeight = section.clientHeight;
+        if (window.scrollY >= sectionTop) {
+          currentSection = section.getAttribute('id');
+        }
+      });
+
+      if (currentSection) {
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('data-section') === currentSection) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+
+  
+
+</script>
+
+</body>
+</html>

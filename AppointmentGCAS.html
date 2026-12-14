@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book an Appointment - GCAS</title>
+<style>
+  :root{
+    --green-900:#123822;
+    --green-800:#1c4a2c;
+    --green-700:#2e6b3e;
+    --green-600:#3d7a4c;
+    --green-100:#e7f0e6;
+    --cream:#f7f6f1;
+    --gold:#c9a24b;
+    --text-dark:#1f2a22;
+    --text-muted:#5b6a5f;
+    --white:#ffffff;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Segoe UI', Roboto, -apple-system, sans-serif;
+    color:var(--text-dark);
+    background:var(--cream);
+  }
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+
+/* HEADER */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:14px 40px;
+    background:var(--white);
+    border-bottom:1px solid #e6e2d6;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+  }
+  .brand .logo{
+    width:80px; height:70px;
+    border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, #2e6b3e, #123822);
+    display:flex; align-items:center; justify-content:center;
+    color:var(--gold);
+    font-size:11px; font-weight:700;
+    text-align:center;
+    border:2px solid var(--gold);
+    flex-shrink:0;
+    overflow:hidden;
+  }
+  .brand-text h1{
+    font-size:26px;
+    color:var(--green-800);
+    letter-spacing:0.5px;
+  }
+  .brand-text p{
+    font-size:12.5px;
+    color:var(--text-muted);
+    line-height:1.3;
+    max-width:220px;
+  }
+
+  /* NAV & NAVIGATION LINKS */
+  nav ul{
+    display:flex;
+    gap:36px;
+  }
+  .nav-link {
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+    font-size:14px;
+    font-weight:500;
+    color:var(--text-dark);
+    cursor:pointer;
+    transition: color 0.2s;
+  }
+  .nav-link:hover, .nav-link.active {
+    color:var(--green-700);
+  }
+  .nav-link.active::after{
+    content:"";
+    width:22px;
+    height:2px;
+    background:var(--green-700);
+    border-radius:2px;
+  }
+  .nav-link svg{width:20px; height:20px;}
+
+  /*LOG OUT*/
+  
+  .logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #1c4a2c; /* Gamit ang dark green theme ng GCAS */
+  color: #ffffff;
+  padding: 9px 20px;
+  border-radius: 24px;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  transition: all 0.25s ease;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  background-color: #a32a2a; /* Nagiging kulay pula kapag in-hover para sa logout feedback */
+  box-shadow: 0 4px 10px rgba(163, 42, 42, 0.25);
+  transform: translateY(-1px);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+.logout-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+/* MODAL STYLES */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-box {
+  background: #ffffff;
+  width: 90%;
+  max-width: 380px;
+  padding: 24px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(20px);
+  transition: transform 0.25s ease;
+}
+
+.modal-overlay.active .modal-box {
+  transform: translateY(0);
+}
+
+.modal-icon {
+  width: 50px;
+  height: 50px;
+  background: #fdf2f2;
+  color: #a32a2a;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px auto;
+}
+
+.modal-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.modal-box h3 {
+  font-size: 18px;
+  color: #1c4a2c;
+  margin-bottom: 8px;
+}
+
+.modal-box p {
+  font-size: 13.5px;
+  color: #5b6a5f;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 10px 16px;
+  background: #f0f0f0;
+  color: #333;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  flex: 1;
+  padding: 10px 16px;
+  background: #a32a2a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirm:hover {
+  background: #822020;
+}
+
+/* SUCCESS MODAL STYLES */
+.modal-icon.success {
+  background: #e7f0e6;
+  color: #1c4a2c;
+}
+
+.modal-subtitle {
+  font-size: 13px;
+  color: #5b6a5f;
+  margin-bottom: 16px;
+}
+
+.appointment-summary {
+  background: #f7f6f1;
+  border: 1px solid #e5e2d5;
+  border-radius: 10px;
+  padding: 14px;
+  text-align: left;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  color: #333;
+}
+
+.summary-item span {
+  color: #5b6a5f;
+}
+
+.summary-item strong {
+  color: #1c4a2c;
+  font-weight: 600;
+  text-align: right;
+  max-width: 60%;
+}
+
+.btn-success-ok {
+  width: 100%;
+  padding: 11px;
+  background: #1c4a2c;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-success-ok:hover {
+  background: #123822;
+}
+
+  /* PAGE BANNER */
+  .banner{
+    background:linear-gradient(120deg, rgba(18,56,34,0.98) 0%, rgba(46,107,62,0.92) 100%);
+    background-size:cover;
+    background-position:center;
+    padding:50px 40px;
+    color:var(--white);
+    text-align:center;
+  }
+  .banner h2{
+    font-size:32px;
+    margin-bottom:8px;
+  }
+  .banner p{
+    color:#eef3ea;
+    font-size:15px;
+  }
+
+  /* MAIN LAYOUT */
+  .content-wrap{
+    display:grid;
+    grid-template-columns:1.6fr 1fr;
+    gap:34px;
+    padding:44px 40px;
+    max-width:1300px;
+    margin:0 auto;
+  }
+
+  /* MAIN COLUMN */
+  .main-col{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+    width:100%;
+  }
+
+  /* FORM CARD */
+  .form-card{
+    background:var(--white);
+    border:1px solid #e5e2d5;
+    border-radius:12px;
+    padding:34px;
+    width:100%;
+  }
+  .form-card h3{
+    color:var(--green-800);
+    font-size:22px;
+    margin-bottom:6px;
+  }
+  .form-card .sub{
+    color:var(--text-muted);
+    font-size:14px;
+    margin-bottom:26px;
+  }
+  .form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  .form-group{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .form-group.full{
+    grid-column:1 / -1;
+  }
+  .form-group label{
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--text-dark);
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea{
+    padding:12px 14px;
+    border:1px solid #dcd8cb;
+    border-radius:8px;
+    font-size:14px;
+    font-family:inherit;
+    color:var(--text-dark);
+    background:var(--cream);
+    width:100%;
+  }
+  .form-group textarea{
+    resize:vertical;
+    min-height:90px;
+  }
+  .form-group .hint{
+    font-size:11.5px;
+    color:var(--text-muted);
+    margin-top:2px;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus{
+    outline:none;
+    border-color:var(--green-700);
+    background:var(--white);
+  }
+
+  /* SIDEBAR */
+  aside{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .side-card{
+    background:var(--white);
+    border:1px solid #e5e2d5;
+    border-radius:12px;
+    padding:26px;
+  }
+  .side-card h4{
+    color:var(--green-800);
+    font-size:16px;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .side-card h4 svg{width:18px; height:18px; stroke:var(--green-700);}
+  .step-item{
+    display:flex;
+    gap:12px;
+    margin-bottom:16px;
+  }
+  .step-num{
+    width:26px; height:26px;
+    border-radius:50%;
+    background:var(--green-100);
+    color:var(--green-800);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:13px;
+    font-weight:700;
+    flex-shrink:0;
+  }
+  .step-item p{
+    font-size:13.5px;
+    color:var(--text-muted);
+    line-height:1.45;
+  }
+  .side-card.hours .hour-row{
+    display:flex;
+    justify-content:space-between;
+    font-size:13.5px;
+    padding:6px 0;
+    border-bottom:1px solid #f0eee6;
+    color:var(--text-muted);
+  }
+  .side-card.hours .hour-row:last-child{
+    border-bottom:none;
+  }
+  .side-card.hours .hour-row span:first-child{
+    color:var(--text-dark);
+    font-weight:600;
+  }
+
+  /* FULL WIDTH BOTTOM CONTAINER FOR DISCLAIMER, SUBMIT, AND URGENT HELP */
+  .bottom-container {
+    max-width: 1300px;
+    margin: -10px auto 40px auto;
+    padding: 0 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* ACCURACY / DISCLAIMER CARD */
+  .disclaimer-card{
+    background: #fffdf5;
+    border: 1px solid #f0e6c5;
+    border-left: 5px solid var(--gold);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .disclaimer-card h4{
+    color: #8a6208;
+    font-size: 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .disclaimer-card h4 svg{
+    width: 20px;
+    height: 20px;
+    stroke: #8a6208;
+  }
+  .disclaimer-card p{
+    font-size: 13.5px;
+    color: #5c4d26;
+    line-height: 1.5;
+  }
+
+  /* SUBMIT ACTION AREA */
+  .submit-card {
+    background: var(--white);
+    border: 1px solid #e5e2d5;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-dark);
+    cursor: pointer;
+    line-height: 1.4;
+  }
+  .checkbox-label input {
+    margin-top: 2px;
+    accent-color: var(--green-800);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+  }
+  .submit-btn{
+    width:100%;
+    background:var(--green-800);
+    color:var(--white);
+    border:none;
+    padding:16px;
+    border-radius:8px;
+    font-size:16px;
+    font-weight:700;
+    cursor:pointer;
+    transition: background 0.2s;
+  }
+  .submit-btn:hover{
+    background:var(--green-700);
+  }
+
+  /* URGENT HELP / EMERGENCY BOX */
+  .note-box{
+    background:var(--green-100);
+    border: 1px solid #cde0cd;
+    border-radius:12px;
+    padding:20px;
+    font-size:13.5px;
+    color:var(--green-800);
+    line-height:1.5;
+  }
+
+  /* FOOTER */
+  footer{
+    background:var(--green-800);
+    color:var(--white);
+    padding:20px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    font-size:13.5px;
+  }
+  .socials{
+    display:flex;
+    gap:14px;
+  }
+  .socials .icon-circle{
+    width:32px; height:32px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.12);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .socials svg{width:15px; height:15px;}
+
+  @media (max-width:1000px){
+    nav{display:none;}
+    .content-wrap{grid-template-columns:1fr; padding:30px 20px;}
+    .bottom-container{padding: 0 20px;}
+    .form-grid{grid-template-columns:1fr;}
+    .banner{padding:36px 20px;}
+    .banner h2{font-size:24px;}
+  }
+
+
+  /* MOBILE RESPONSIVE LAYOUT */
+  .menu-toggle { display: none; }
+
+  @media (max-width: 850px) {
+    header {
+      position: sticky;
+      top: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+    }
+
+    .brand {
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 10px;
+    }
+
+    .brand .logo {
+      width: 48px;
+      height: 48px;
+    }
+
+    .brand .logo img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: contain;
+    }
+
+    .brand-text h1 { font-size: 21px; }
+    .brand-text p {
+      max-width: 190px;
+      font-size: 10px;
+    }
+
+    .menu-toggle {
+      display: flex;
+      flex: 0 0 44px;
+      width: 44px;
+      height: 44px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 5px;
+      padding: 9px;
+      border: 1px solid #e5e2d5;
+      border-radius: 10px;
+      background: var(--green-100);
+      cursor: pointer;
+    }
+
+    .menu-toggle span {
+      display: block;
+      width: 22px;
+      height: 2.5px;
+      border-radius: 3px;
+      background: var(--green-800);
+    }
+
+    header nav {
+      display: none !important;
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 12px;
+      right: 12px;
+      width: auto;
+      padding: 9px;
+      background: #fff;
+      border: 1px solid #e5e2d5;
+      border-radius: 12px;
+      box-shadow: 0 10px 24px rgba(18,56,34,.16);
+      z-index: 1000;
+    }
+
+    header nav.open { display: block !important; }
+
+    header nav ul {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      width: 100%;
+    }
+
+    header nav li { width: 100%; }
+
+    header nav .nav-link {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    header nav .nav-link.active { background: var(--green-100); }
+    header nav .nav-link.active::after { display: none; }
+
+    .logout-btn {
+      flex: 0 0 100%;
+      width: 100%;
+      min-height: 42px;
+      justify-content: center;
+      margin: 0;
+    }
+
+    .banner { padding: 34px 16px; }
+    .banner h2 { font-size: clamp(23px, 6vw, 30px); }
+    .banner p { font-size: 14px; line-height: 1.5; }
+
+    .content-wrap {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding: 22px 14px;
+    }
+
+    .main-col, aside { min-width: 0; }
+    .form-card { padding: 20px 16px; }
+    .form-card h3 { font-size: 20px; }
+    .form-card .sub { font-size: 13px; line-height: 1.5; margin-bottom: 20px; }
+    .form-grid { grid-template-columns: minmax(0, 1fr); gap: 15px; }
+    .form-group.full { grid-column: auto; }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    .form-group textarea { min-height: 100px; }
+    .side-card { padding: 20px 16px; }
+    .bottom-container { padding: 0 14px; margin: 0 auto 28px; }
+    .disclaimer-card, .submit-card, .note-box { padding: 18px 15px; }
+    .checkbox-label { font-size: 13px; }
+    .submit-btn { min-height: 48px; }
+    footer {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 20px 16px;
+      line-height: 1.5;
+    }
+    .modal-box { width: calc(100% - 28px); max-width: 380px; padding: 20px 16px; }
+    .summary-item { gap: 10px; align-items: flex-start; }
+    .summary-item strong { overflow-wrap: anywhere; }
+  }
+
+  @media (max-width: 380px) {
+    .brand .logo { width: 42px; height: 42px; }
+    .brand-text h1 { font-size: 19px; }
+    .brand-text p { max-width: 165px; font-size: 9px; }
+    .content-wrap { padding-left: 10px; padding-right: 10px; }
+    .bottom-container { padding-left: 10px; padding-right: 10px; }
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">
+      <img src="Logo.png" alt="Logo.png" style="width:300%; height:120%;">
+    </div>
+    <div class="brand-text">
+      <h1>GCAS</h1>
+      <p>Guidance Counseling Appointment System</p>
+    </div>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" type="button"
+    aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav"
+    onclick="var nav=document.getElementById('mainNav');var opened=nav.classList.toggle('open');this.setAttribute('aria-expanded',opened?'true':'false');this.setAttribute('aria-label',opened?'Close navigation menu':'Open navigation menu');">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="mainNav">
+    <ul>
+      <li>
+        <a href="Home.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/></svg>
+          Home
+        </a>
+      </li>
+      <li>
+        <a href="AppointmentGCAS.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+          Appointment
+        </a>
+      </li>
+      <li>
+        <a href="AnnouncementsGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11 13v5a2 2 0 0 0 4 0v-2"/></svg>
+          Announcements
+        </a>
+      </li>
+      <li>
+        <a href="AboutGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+          About
+        </a>
+      </li>
+      <li>
+        <a href="ContactGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          Contact
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+<button class="logout-btn" id="logoutBtn" type="button">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+    <polyline points="16 17 21 12 16 7"></polyline>
+    <line x1="21" y1="12" x2="9" y2="12"></line>
+  </svg>
+  <span>Log Out</span>
+</button>
+
+  <!-- CUSTOM LOGOUT MODAL -->
+<div id="logoutModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+        <polyline points="16 17 21 12 16 7"></polyline>
+        <line x1="21" y1="12" x2="9" y2="12"></line>
+      </svg>
+    </div>
+    <h3>Log Out Confirmation</h3>
+    <p>Sigurado ka bang nais mong mag-log out sa GCAS Portal?</p>
+    <div class="modal-actions">
+      <button id="cancelLogout" class="btn-cancel">Cancel</button>
+      <button id="confirmLogout" class="btn-confirm">Log Out</button>
+    </div>
+  </div>
+</div>
+
+</header>
+
+<section class="banner">
+  <h2>Book an Appointment</h2>
+  <p>Fill out the form below to schedule your guidance counseling session.</p>
+</section>
+
+<form id="combinedForm">
+<div class="content-wrap" id="appointment">
+  <!-- LEFT COLUMN -->
+  <div class="main-col">
+    <!-- APPOINTMENT DETAILS CARD -->
+    <div class="form-card">
+      <h3>Appointment Details</h3>
+      <p class="sub">All information you provide is kept confidential.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="studentName" placeholder=" First Name, Last Name Middle Name" required>
+        </div>
+        <div class="form-group">
+          <label>LRN / Student ID</label>
+          <input type="text" id="studentId" placeholder="123456789012" required>
+        </div>
+        <div class="form-group">
+          <label>Grade Level</label>
+          <select id="gradeSelect" required>
+            <option value="">Select Grade Level</option>
+            <option value="Grade 7">Grade 7</option>
+            <option value="Grade 8">Grade 8</option>
+            <option value="Grade 9">Grade 9</option>
+            <option value="Grade 10">Grade 10</option>
+            <option value="Grade 11">Grade 11</option>
+            <option value="Grade 12">Grade 12</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Section</label>
+          <input type="text" id="studentSection" placeholder="e.g. Temperance">
+        </div>
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="apptDate" required>
+          <span class="hint">Available Monday to Friday only</span>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <input type="time" id="apptTime" min="06:00" max="17:00" required>
+          <span class="hint">Office hours: 6:00 AM - 5:00 PM</span>
+        </div>
+        <div class="form-group full">
+          <label>Reason for Appointment(IMPORTANT)</label>
+          <select id="apptReason" required>
+            <option value="Academic Concern">Academic Concern</option>
+            <option value="Personal / Emotional Concern">Personal / Emotional Concern</option>
+            <option value="Career Guidance">Career Guidance</option>
+            <option value="Behavioral Concern">Behavioral Concern</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label>Additional Details (IMPORTANT)</label>
+          <textarea id="apptDetails" placeholder="Briefly describe what you'd like to talk about..."></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- REPORTED BY CARD -->
+    <div class="form-card">
+      <h3>Reported By</h3>
+      <p class="sub">If someone else is referring or reporting this concern on behalf of the student, please fill this out.</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" id="reporterName" placeholder="Full name of person reporting">
+        </div>
+        <div class="form-group">
+          <label>Role</label>
+          <select id="reporterRole">
+            <option value="">Select Role</option>
+            <option value="Teacher">Teacher</option>
+            <option value="Parent / Guardian">Parent / Guardian</option>
+            <option value="Classmate">Classmate</option>
+            <option value="Guidance Staff">Guidance Staff</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Section</label>
+          <input type="text" id="reporterRelation" placeholder="e.g. Innovators">
+          <p class="sub">If the complaint is against a school staff member, Please type "None".</p>
+        </div>
+        <div class="form-group">
+          <label>Contact Number(OPTIONAL)</label>
+          <input type="tel" id="reporterContact" placeholder="09XX-XXX-XXXX">
+        </div>
+        <div class="form-group full">
+          <label>Reason for Report (IMPORTANT)</label>
+          <textarea id="reportReason" placeholder="Briefly describe the concern being reported..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT COLUMN (SIDEBAR) -->
+  <aside>
+    <div class="side-card">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+        How It Works
+      </h4>
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <p>Fill out the appointment form with your preferred date and time.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <p>The Guidance Office will review and confirm your request.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <p>You'll receive a confirmation with your session details.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <p>Come to the Guidance Office on your scheduled date and time.</p>
+      </div>
+    </div>
+
+    <div class="side-card hours">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
+        Office Hours
+      </h4>
+      <div class="hour-row"><span>Monday - Friday</span><span>7:30 AM - 4:30 PM</span></div>
+      <div class="hour-row"><span>Saturday</span><span>Closed</span></div>
+      <div class="hour-row"><span>Sunday</span><span>Closed</span></div>
+    </div>
+
+    <!-- REPORTING TO CARD -->
+    <div class="side-card">
+      <h4 style="font-size: 18px; margin-bottom: 4px;">Reporting To</h4>
+      <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 16px;">Select the guidance counselor you'd like to meet with.This is only suggestion</p>
+      <div class="form-group">
+        <label>Guidance Counselor</label>
+        <select id="counselorSelect">
+          <option value="No preference / Any available counselor">No preference / Any available counselor</option>
+          <option value="Ms. Citadel Pulhin ">Ms. Citadel Pulhin</option>
+          <option value="Ms. Peralta">Ms. Peralta</option>
+          <option value="Head Guidance Counselor">Head Guidance Counselor</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- PRIVACY & CONFIDENTIALITY CARD -->
+    <div class="side-card">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Privacy & Confidentiality
+      </h4>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+        Protected under the <strong>Data Privacy Act of 2012</strong>. All counseling records and personal details submitted through this portal are strictly confidential between you and the guidance office.
+      </p>
+    </div>
+
+    <!-- OFFICE LOCATION CARD -->
+    <div class="side-card">
+      <h4>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        Office Location
+      </h4>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin-bottom: 8px;">
+        <strong>Location:</strong> 2nd Floor, Main Building (Beside Library)
+      </p>
+      <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5;">
+        <strong>Email:</strong> guidance@stonino.edu.ph
+      </p>
+    </div>
+  </aside>
+</div>
+
+<!-- BOTTOM SECTION FOR IMPORTANT NOTICE, SUBMIT, & NEED URGENT HELP -->
+<div class="bottom-container">
+  <!-- DATA ACCURACY & INTEGRITY DISCLAIMER BOX -->
+  <div class="disclaimer-card">
+    <h4>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+      Important Notice
+    </h4>
+    <p>
+      Ang lahat ng impormasyong ilalagay dito ay kinakailangang <strong>totoo, batay sa katotohanan, at may mabuting intensyon</strong>. Ang platform na ito ay hindi dapat gamitin upang magpakalat ng maling impormasyon, manira ng kapwa, o magsumite ng imbentong reklamo.
+    </p>
+  </div>
+
+  <!-- FINAL SUBMISSION BOX -->
+  <div class="submit-card">
+    <label class="checkbox-label">
+      <input type="checkbox" id="factualCheck" required>
+      Pinatutunayan ko na tama at totoo ang lahat ng impormasyong aking ibinigay sa form na ito.
+    </label>
+    <button type="submit" class="submit-btn">Submit Appointment Request</button>
+  </div>
+
+  <!-- URGENT HELP / EMERGENCY BOX (INILIPAT SA ILALIM NG SUBMIT BUTTON) -->
+  <div class="note-box">
+    <strong>Need urgent help?</strong> Walk-ins are welcome during office hours. For emergencies, please go directly to the Guidance Office or contact us at <strong>(02) 8646-5123</strong>.
+  </div>
+</div>
+</form>
+
+<!-- CUSTOM APPOINTMENT SUCCESS MODAL -->
+<div id="successModal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-icon success">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <polyline points="20 6 9 17 4 12"></polyline>
+      </svg>
+    </div>
+    <h3>Appointment Submitted!</h3>
+    <p class="modal-subtitle">Nai-record na nang maayos ang iyong appointment request.</p>
+    
+    <div class="appointment-summary">
+      <div class="summary-item">
+        <span>Student Name:</span>
+        <strong id="resName">-</strong>
+      </div>
+      <div class="summary-item">
+        <span>Assigned Counselor:</span>
+        <strong id="resCounselor">-</strong>
+      </div>
+      <div class="summary-item">
+        <span>Scheduled Date:</span>
+        <strong id="resDate">-</strong>
+      </div>
+      <div class="summary-item">
+        <span>Scheduled Time:</span>
+        <strong id="resTime">-</strong>
+      </div>
+      <div class="summary-item" id="resReferralRow">
+        <span>Referral Recorded By:</span>
+        <strong id="resReferral">-</strong>
+      </div>
+    </div>
+
+    <button id="closeSuccessBtn" class="btn-success-ok" type="button">OK</button>
+  </div>
+</div>
+
+<script>
+const logoutBtn = document.getElementById('logoutBtn');
+const logoutModal = document.getElementById('logoutModal');
+const cancelLogout = document.getElementById('cancelLogout');
+const confirmLogout = document.getElementById('confirmLogout');
+
+logoutBtn.addEventListener('click', function(e) {
+  e.preventDefault();
+  logoutModal.classList.add('active');
+});
+
+cancelLogout.addEventListener('click', function() {
+  logoutModal.classList.remove('active');
+});
+
+confirmLogout.addEventListener('click', function() {
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.href = 'Log in GCAS.html'; 
+});
+
+logoutModal.addEventListener('click', function(e) {
+  if (e.target === logoutModal) {
+    logoutModal.classList.remove('active');
+  }
+});
+
+  var dateInput = document.getElementById('apptDate');
+  var gradeSelect = document.getElementById('gradeSelect');
+  var counselorSelect = document.getElementById('counselorSelect');
+
+  var today = new Date();
+  var todayStr = today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-' +
+    String(today.getDate()).padStart(2, '0');
+  dateInput.setAttribute('min', todayStr);
+
+  gradeSelect.addEventListener('change', function(){
+    var selectedGrade = this.value;
+    if(selectedGrade === 'Grade 7' || selectedGrade === 'Grade 8'){
+      counselorSelect.value = 'Ms. Citadel Pulhin ';
+    } else if(selectedGrade === 'Grade 9' || selectedGrade === 'Grade 10'){
+      counselorSelect.value = 'Ms. Peralta';
+    } else if(selectedGrade === 'Grade 11' || selectedGrade === 'Grade 12'){
+      counselorSelect.value = 'Head Guidance Counselor';
+    } else {
+      counselorSelect.value = 'No preference / Any available counselor';
+    }
+  });
+
+  dateInput.addEventListener('change', function(){
+    if(this.value){
+      var day = new Date(this.value + 'T00:00:00').getDay();
+      if(day === 0 || day === 6){
+        alert('Sorry, appointments are only available Monday to Friday. Please pick a weekday.');
+        this.value = '';
+      }
+    }
+  });
+
+  document.getElementById('combinedForm').addEventListener('submit', function(e){
+    e.preventDefault();
+
+    var isChecked = document.getElementById('factualCheck').checked;
+    if(!isChecked){
+      alert('Please confirm that all provided information is factual by checking the box before submitting.');
+      return;
+    }
+
+    var timeInput = document.getElementById('apptTime');
+    var val = timeInput ? timeInput.value : '';
+    
+    if(val){
+      var parts = val.split(':');
+      var minutes = parseInt(parts[0]) * 60 + parseInt(parts[1]);
+      var minLimit = 6 * 60;   
+      var maxLimit = 17 * 60;  
+      if(minutes < minLimit || minutes > maxLimit){
+        alert('Please choose a time between 6:00 AM and 5:00 PM, our office hours.');
+        timeInput.focus();
+        return;
+      }
+    }
+
+    var dVal = dateInput.value;
+    if(dVal){
+      var dayOfWeek = new Date(dVal + 'T00:00:00').getDay();
+      if(dayOfWeek === 0 || dayOfWeek === 6){
+        alert('Sorry, appointments are only available Monday to Friday. Please pick a weekday.');
+        dateInput.focus();
+        return;
+      }
+    }
+
+    var studentName = document.getElementById('studentName').value;
+    var assignedCounselor = counselorSelect.value;
+    var reporterName = document.getElementById('reporterName').value;
+
+    // Set modal content values
+    document.getElementById('resName').textContent = studentName || '-';
+    document.getElementById('resCounselor').textContent = assignedCounselor || '-';
+    document.getElementById('resDate').textContent = dVal || '-';
+    document.getElementById('resTime').textContent = val || '-';
+
+    if(reporterName.trim() !== ""){
+      document.getElementById('resReferralRow').style.display = 'flex';
+      document.getElementById('resReferral').textContent = reporterName;
+    } else {
+      document.getElementById('resReferralRow').style.display = 'none';
+    }
+
+    // Show Custom Success Modal
+    document.getElementById('successModal').classList.add('active');
+  });
+
+  // Close Success Modal
+  document.getElementById('closeSuccessBtn').addEventListener('click', function() {
+    document.getElementById('successModal').classList.remove('active');
+    document.getElementById('combinedForm').reset();
+    counselorSelect.value = 'No preference / Any available counselor';
+  });
+</script>
+
+<footer>
+  <p>© 2026 Guidance Counseling Appointment System (GCAS) | Sto. Niño National High School</p>
+  <div class="socials">
+    <span class="icon-circle">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/></svg>
+    </span>
+    <span class="icon-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 6l10 7 10-7"/></svg>
+    </span>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  const nav = document.getElementById('mainNav');
+  const toggle = document.getElementById('menuToggle');
+  if (!nav || !toggle) return;
+
+  nav.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+    });
+  });
+
+  document.addEventListener('click', function (event) {
+    if (!nav.contains(event.target) && !toggle.contains(event.target)) {
+      nav.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open navigation menu');
+    }
+  });
+})();
+</script>
+
+</body>
+</html>

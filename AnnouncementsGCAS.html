@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GCAS - Announcements</title>
+
+<style>
+:root{
+  --green-900:#123822;
+  --green-800:#1c4a2c;
+  --green-700:#2e6b3e;
+  --green-600:#3d7a4c;
+  --green-100:#e7f0e6;
+  --cream:#f7f6f1;
+  --gold:#c9a24b;
+  --text-dark:#1f2a22;
+  --text-muted:#5b6a5f;
+  --white:#ffffff;
+
+  /* Tag Colors */
+  --badge-feature-bg: #e6f4ea;
+  --badge-feature-txt: #137333;
+  --badge-adjustment-bg: #e8f0fe;
+  --badge-adjustment-txt: #1a73e8;
+  --badge-bug-bg: #fce8e6;
+  --badge-bug-txt: #c5221f;
+  --badge-update-bg: #fef7e0;
+  --badge-update-txt: #b06000;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Segoe UI',Roboto,-apple-system,sans-serif;
+  color:var(--text-dark);
+  background:var(--cream);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a{text-decoration:none;color:inherit;}
+ul{list-style:none;}
+
+/* HEADER */
+header{
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:14px 40px;
+  background:var(--white);
+  border-bottom:1px solid #e6e2d6;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+
+.brand .logo{
+  width:80px;
+  height:70px;
+  border-radius:50%;
+  background:radial-gradient(circle at 30% 30%,#2e6b3e,#123822);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border:2px solid var(--gold);
+  flex-shrink:0;
+  overflow:hidden;
+}
+
+.brand .logo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.brand-text h1{
+  font-size:26px;
+  color:var(--green-800);
+  letter-spacing:.5px;
+}
+
+.brand-text p{
+  font-size:12.5px;
+  color:var(--text-muted);
+  line-height:1.3;
+  max-width:220px;
+}
+
+/* NAVIGATION */
+nav ul{
+  display:flex;
+  gap:36px;
+}
+
+.nav-link{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:4px;
+  font-size:14px;
+  font-weight:500;
+  color:var(--text-dark);
+  cursor:pointer;
+  transition:color .2s;
+}
+
+.nav-link:hover,
+.nav-link.active{
+  color:var(--green-700);
+}
+
+.nav-link.active::after{
+  content:"";
+  width:22px;
+  height:2px;
+  background:var(--green-700);
+  border-radius:2px;
+}
+
+.nav-link svg{
+  width:20px;
+  height:20px;
+}
+
+/* LOG OUT */
+.logout-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background-color:#1c4a2c;
+  color:#fff;
+  padding:9px 20px;
+  border-radius:24px;
+  font-size:13px;
+  font-weight:600;
+  border:none;
+  cursor:pointer;
+  white-space:nowrap;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+  transition:all .25s ease;
+}
+
+.logout-btn:hover{
+  background-color:#a32a2a;
+  box-shadow:0 4px 10px rgba(163,42,42,.25);
+  transform:translateY(-1px);
+}
+
+.logout-btn svg{
+  width:16px;
+  height:16px;
+}
+
+/* PAGE HERO */
+.page-hero{
+  background:
+    linear-gradient(120deg,rgba(18,56,34,.96),rgba(18,56,34,.82)),
+    url('background.jpeg');
+  background-size:cover;
+  background-position:center;
+  padding:60px 40px 55px;
+  text-align:center;
+}
+
+.page-hero .eyebrow{
+  color:var(--gold);
+  font-size:14px;
+  font-weight:700;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom:8px;
+}
+
+.page-hero h2{
+  color:var(--white);
+  font-size:38px;
+  line-height:1.2;
+  margin-bottom:12px;
+  font-weight: 700;
+}
+
+.page-hero p{
+  color:#eef3ea;
+  font-size:15px;
+  max-width:650px;
+  margin:0 auto;
+  line-height:1.6;
+}
+
+/* MAIN CONTENT */
+.main-content{
+  max-width:1000px;
+  width: 100%;
+  margin:0 auto;
+  padding:40px 24px 70px;
+  flex: 1;
+}
+
+/* CONTROLS (SEARCH & FILTER) */
+.controls-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.filter-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--white);
+  border: 1px solid #dcd8cb;
+  color: var(--text-muted);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--green-700);
+  color: var(--green-800);
+}
+
+.filter-btn.active {
+  background: var(--green-800);
+  color: var(--white);
+  border-color: var(--green-800);
+}
+
+.search-box {
+  position: relative;
+  min-width: 240px;
+  flex-grow: 1;
+  max-width: 320px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 8px 14px 8px 36px;
+  border-radius: 20px;
+  border: 1px solid #dcd8cb;
+  background: var(--white);
+  font-size: 13.5px;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+  border-color: var(--green-700);
+}
+
+.search-box svg {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+}
+
+/* ANNOUNCEMENT CARDS */
+.announcement-list{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.announcement-card{
+  display:flex;
+  gap:22px;
+  background:var(--white);
+  border:1px solid #e5e2d5;
+  border-left: 4px solid var(--green-700);
+  border-radius:12px;
+  padding:24px 28px;
+  box-shadow:0 3px 10px rgba(18,56,34,.04);
+  transition:all 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
+  position: relative;
+}
+
+.announcement-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px rgba(18,56,34,.08);
+}
+
+.announcement-icon{
+  width:48px;
+  height:48px;
+  min-width:48px;
+  border-radius:12px;
+  background:var(--green-100);
+  color:var(--green-700);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-shrink: 0;
+}
+
+.announcement-icon svg{
+  width:24px;
+  height:24px;
+}
+
+.announcement-body{
+  flex:1;
+}
+
+.announcement-top{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap:12px;
+  margin-bottom:8px;
+  flex-wrap:wrap;
+}
+
+.announcement-body h4{
+  font-size:18px;
+  color:var(--green-900);
+  font-weight: 700;
+}
+
+.badge{
+  font-size:11px;
+  font-weight:700;
+  padding:4px 10px;
+  border-radius:12px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  background: var(--green-100);
+  color: var(--green-800);
+}
+
+/* Custom badge themes */
+.badge.feature { background: var(--badge-feature-bg); color: var(--badge-feature-txt); }
+.badge.adjustment { background: var(--badge-adjustment-bg); color: var(--badge-adjustment-txt); }
+.badge.bug { background: var(--badge-bug-bg); color: var(--badge-bug-txt); }
+.badge.update { background: var(--badge-update-bg); color: var(--badge-update-txt); }
+
+.announcement-body p{
+  font-size:14.5px;
+  color:var(--text-muted);
+  line-height:1.6;
+  margin-bottom:12px;
+}
+
+.announcement-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size:12.5px;
+  color:#8a948c;
+}
+
+.announcement-meta svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* EMPTY STATE */
+.empty-state{
+  display:none;
+  text-align:center;
+  background:var(--white);
+  border:1px dashed #dcd8cb;
+  border-radius:16px;
+  padding:50px 25px;
+  color:var(--text-muted);
+  margin-top: 10px;
+}
+
+.empty-state.active {
+  display: block;
+}
+
+.empty-state svg{
+  width:50px;
+  height:50px;
+  margin-bottom:14px;
+  color:var(--green-600);
+  opacity: 0.8;
+}
+
+.empty-state h4{
+  color:var(--green-800);
+  font-size: 18px;
+  margin-bottom:6px;
+}
+
+.empty-state p {
+  font-size: 14px;
+}
+
+/* FOOTER */
+footer{
+  background:var(--green-800);
+  color:var(--white);
+  padding:20px 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13.5px;
+  margin-top: auto;
+}
+
+.socials{
+  display:flex;
+  gap:14px;
+}
+
+.socials .icon-circle{
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:rgba(255,255,255,.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.socials svg{
+  width:15px;
+  height:15px;
+}
+
+/* LOGOUT MODAL */
+.modal-overlay{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.5);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  opacity:0;
+  visibility:hidden;
+  transition:all .25s ease;
+  backdrop-filter:blur(3px);
+}
+
+.modal-overlay.active{
+  opacity:1;
+  visibility:visible;
+}
+
+.modal-box{
+  background:#fff;
+  width:90%;
+  max-width:380px;
+  padding:24px;
+  border-radius:16px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+  transform:translateY(20px);
+  transition:transform .25s ease;
+}
+
+.modal-overlay.active .modal-box{
+  transform:translateY(0);
+}
+
+.modal-icon{
+  width:50px;
+  height:50px;
+  background:#fdf2f2;
+  color:#a32a2a;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:0 auto 14px;
+}
+
+.modal-icon svg{
+  width:24px;
+  height:24px;
+}
+
+.modal-box h3{
+  font-size:18px;
+  color:#1c4a2c;
+  margin-bottom:8px;
+}
+
+.modal-box p{
+  font-size:13.5px;
+  color:#5b6a5f;
+  margin-bottom:20px;
+  line-height:1.4;
+}
+
+.modal-actions{
+  display:flex;
+  gap:10px;
+  justify-content:center;
+}
+
+.btn-cancel,
+.btn-confirm{
+  flex:1;
+  padding:10px 16px;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  font-size:13.5px;
+  cursor:pointer;
+}
+
+.btn-cancel{
+  background:#f0f0f0;
+  color:#333;
+}
+
+.btn-confirm{
+  background:#a32a2a;
+  color:#fff;
+}
+
+.btn-confirm:hover{
+  background:#822020;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+  nav{display:none;}
+}
+
+@media(max-width:700px){
+  header{
+    flex-direction:column;
+    gap:12px;
+    padding:12px 16px;
+  }
+
+  header nav{
+    display:block;
+    width:100%;
+  }
+
+  header nav ul{
+    justify-content:space-around;
+    width:100%;
+    gap:8px;
+  }
+
+  .nav-link{font-size:11px;}
+
+  .page-hero{
+    padding:40px 20px;
+  }
+
+  .page-hero h2{
+    font-size:28px;
+  }
+
+  .controls-wrap {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box {
+    max-width: 100%;
+  }
+
+  .announcement-card{
+    padding:18px 20px;
+    gap:14px;
+    flex-direction: column;
+  }
+
+  .announcement-icon{
+    width:40px;
+    height:40px;
+    min-width:40px;
+  }
+
+  footer{
+    flex-direction:column;
+    gap:14px;
+    text-align:center;
+    padding:20px;
+  }
+}
+
+
+/* MOBILE NAVIGATION - MATCHES HOME AND APPOINTMENT HEADER */
+.menu-toggle { display: none; }
+.menu-toggle span {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  border-radius: 3px;
+  background: var(--green-800);
+  transition: transform .2s ease, opacity .2s ease;
+}
+@media (max-width: 850px) {
+  header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+  }
+  .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
+  .brand .logo { width: 48px; height: 48px; }
+  .brand-text h1 { font-size: 21px; }
+  .brand-text p { max-width: 190px; font-size: 10px; }
+  .menu-toggle {
+    display: flex;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    padding: 9px;
+    border: 1px solid #e5e2d5;
+    border-radius: 10px;
+    background: var(--green-100);
+    cursor: pointer;
+    order: 2;
+  }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7.5px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7.5px) rotate(-45deg); }
+  header nav {
+    display: none !important;
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    order: 4;
+    padding: 9px;
+    background: #fff;
+    border: 1px solid #e5e2d5;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(18,56,34,.16);
+    z-index: 1000;
+  }
+  header nav.open { display: block !important; }
+  header nav ul {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    width: 100%;
+  }
+  header nav li { width: 100%; }
+  header nav .nav-link {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  header nav .nav-link.active { background: var(--green-100); }
+  header nav .nav-link.active::after { display: none; }
+  header > .logout-btn {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    min-height: 42px;
+    justify-content: center;
+    margin: 0;
+  }
+}
+@media (max-width: 700px) {
+  header { flex-direction: row; align-items: center; }
+  header nav { display: none !important; }
+  header nav.open { display: block !important; }
+  .brand-text p { max-width: 190px; }
+  .page-hero { padding: 36px 18px; }
+  .page-hero h2 { font-size: 29px; }
+  .page-hero p { font-size: 14px; }
+  .controls-wrap { flex-direction: column; align-items: stretch; }
+  .filter-tabs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .filter-btn { padding: 10px 8px; font-size: 12px; }
+  .search-box { width: 100%; min-width: 0; max-width: none; }
+  .search-box input { font-size: 16px; min-height: 44px; }
+  .announcement-card { flex-direction: row; align-items: flex-start; padding: 16px; gap: 12px; }
+  .announcement-icon { width: 38px; height: 38px; min-width: 38px; }
+  .announcement-icon svg { width: 20px; height: 20px; }
+  .announcement-top { align-items: flex-start; }
+  footer { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">
+      <img src="Logo.png" alt="GCAS Logo">
+    </div>
+    <div class="brand-text">
+      <h1>GCAS</h1>
+      <p>Guidance Counseling Appointment System</p>
+    </div>
+  </div>
+
+  <button class="menu-toggle" id="menuToggle" type="button"
+    aria-label="Open navigation menu" aria-expanded="false" aria-controls="mainNav">
+    <span></span><span></span><span></span>
+  </button>
+
+  <nav id="mainNav">
+    <ul>
+      <li>
+        <a href="Home.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/>
+          </svg>
+          Home
+        </a>
+      </li>
+
+      <li>
+        <a href="AppointmentGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M3 10h18M8 2v4M16 2v4"/>
+          </svg>
+          Appointment
+        </a>
+      </li>
+
+      <li>
+        <a href="AnnouncementsGCAS.html" class="nav-link active">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 11l18-5v12L3 14v-3z"/>
+            <path d="M11 13v5a2 2 0 0 0 4 0v-2"/>
+          </svg>
+          Announcements
+        </a>
+      </li>
+
+      <li>
+        <a href="AboutGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+          About
+        </a>
+      </li>
+
+      <li>
+        <a href="ContactGCAS.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+            19.79 19.79 0 0 1-8.63-3.07
+            19.5 19.5 0 0 1-6-6
+            19.79 19.79 0 0 1-3.07-8.67
+            A2 2 0 0 1 4.11 2h3
+            a2 2 0 0 1 2 1.72
+            c.13.96.36 1.9.68 2.81
+            a2 2 0 0 1-.45 2.11L8.09 9.91
+            a16 16 0 0 0 6 6l1.27-1.27
+            a2 2 0 0 1 2.11-.45
+            c.91.32 1.85.55 2.81.68
+            A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Contact
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <button class="logout-btn" id="logoutBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+      <polyline points="16 17 21 12 16 7"/>
+      <line x1="21" y1="12" x2="9" y2="12"/>
+    </svg>
+    Log Out
+  </button>
+</header>
+
+<section class="page-hero">
+  <p class="eyebrow">GCAS Updates</p>
+  <h2>Announcements</h2>
+  <p>
+    Stay updated with the latest features, system improvements,
+    bug fixes, and important changes to the Guidance Counseling Appointment System.
+  </p>
+</section>
+
+<main class="main-content">
+
+  <!-- CONTROLS: FILTER & SEARCH -->
+  <div class="controls-wrap">
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="feature">Features</button>
+      <button class="filter-btn" data-filter="adjustment">Adjustments</button>
+      <button class="filter-btn" data-filter="bug">Bug Fixes</button>
+      <button class="filter-btn" data-filter="update">System Updates</button>
+    </div>
+
+    <div class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"/>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+      </svg>
+      <input type="text" id="searchInput" placeholder="Search updates...">
+    </div>
+  </div>
+
+  <div class="announcement-list" id="announcementList">
+
+    <article class="announcement-card" data-category="feature">
+      <div class="announcement-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3v18M3 12h18"/>
+        </svg>
+      </div>
+      <div class="announcement-body">
+        <div class="announcement-top">
+          <h4>Appointment Status Tracking</h4>
+          <span class="badge feature">NEW FEATURE</span>
+        </div>
+        <p>
+          Students can now check the status of their appointment requests
+          and see whether a request is pending, approved, or declined.
+        </p>
+        <div class="announcement-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>September 14, 2026</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="announcement-card" data-category="adjustment">
+      <div class="announcement-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+        </svg>
+      </div>
+      <div class="announcement-body">
+        <div class="announcement-top">
+          <h4>Improved Appointment Scheduling</h4>
+          <span class="badge adjustment">ADJUSTMENT</span>
+        </div>
+        <p>
+          The appointment scheduling process has been adjusted to make
+          selecting available dates and times easier and more organized.
+        </p>
+        <div class="announcement-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>September 10, 2026</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="announcement-card" data-category="bug">
+      <div class="announcement-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 9v4"/>
+          <path d="M12 17h.01"/>
+          <path d="M10.3 3.6 2.6 17a2 2 0 0 0 1.7 3h15.4a2 2 0 0 0 1.7-3L13.7 3.6a2 2 0 0 0-3.4 0Z"/>
+        </svg>
+      </div>
+      <div class="announcement-body">
+        <div class="announcement-top">
+          <h4>Appointment Form Bug Fix</h4>
+          <span class="badge bug">BUG FIX</span>
+        </div>
+        <p>
+          Fixed an issue that could prevent some appointment requests
+          from being submitted properly.
+        </p>
+        <div class="announcement-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>September 5, 2026</span>
+        </div>
+      </div>
+    </article>
+
+    <article class="announcement-card" data-category="update">
+      <div class="announcement-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 7v5l3 3"/>
+        </svg>
+      </div>
+      <div class="announcement-body">
+        <div class="announcement-top">
+          <h4>Updated Guidance Office Hours</h4>
+          <span class="badge update">SYSTEM UPDATE</span>
+        </div>
+        <p>
+          The office hours displayed in GCAS have been updated to reflect
+          the current Guidance Office schedule.
+        </p>
+        <div class="announcement-meta">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          <span>September 1, 2026</span>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="empty-state" id="emptyState">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <path d="M3 11l18-5v12L3 14v-3z"/>
+      <path d="M11 13v5a2 2 0 0 0 4 0v-2"/>
+    </svg>
+    <h4>No Announcements Found</h4>
+    <p>No updates match your current filter or search criteria.</p>
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 Guidance Counseling Appointment System (GCAS) | Sto. Niño National High School</p>
+
+  <div class="socials">
+    <span class="icon-circle">
+      <svg viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.4h-1.2c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12z"/>
+      </svg>
+    </span>
+
+    <span class="icon-circle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="4" width="20" height="16" rx="2"/>
+        <path d="M2 6l10 7 10-7"/>
+      </svg>
+    </span>
+  </div>
+</footer>
+
+<!-- LOGOUT MODAL -->
+<div class="modal-overlay" id="logoutModal">
+  <div class="modal-box">
+
+    <div class="modal-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <polyline points="16 17 21 12 16 7"/>
+        <line x1="21" y1="12" x2="9" y2="12"/>
+      </svg>
+    </div>
+
+    <h3>Log Out?</h3>
+    <p>Are you sure you want to log out of GCAS?</p>
+
+    <div class="modal-actions">
+      <button class="btn-cancel" id="cancelLogout">Cancel</button>
+      <button class="btn-confirm" id="confirmLogout">Log Out</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const mainNav = document.getElementById('mainNav');
+
+menuToggle.addEventListener('click', function(){
+  const isOpen = mainNav.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded', String(isOpen));
+  menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+});
+
+mainNav.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  });
+});
+
+document.addEventListener('click', function(event){
+  if (!mainNav.contains(event.target) && !menuToggle.contains(event.target)) {
+    mainNav.classList.remove('open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+  }
+});
+
+// LOGOUT MODAL LOGIC
+const logoutBtn = document.getElementById('logoutBtn');
+const logoutModal = document.getElementById('logoutModal');
+const cancelLogout = document.getElementById('cancelLogout');
+const confirmLogout = document.getElementById('confirmLogout');
+
+logoutBtn.addEventListener('click', function(e){
+  e.preventDefault();
+  logoutModal.classList.add('active');
+});
+
+cancelLogout.addEventListener('click', function(){
+  logoutModal.classList.remove('active');
+});
+
+confirmLogout.addEventListener('click', function(){
+  localStorage.clear();
+  sessionStorage.clear();
+  window.location.href = 'Log in GCAS.html';
+});
+
+logoutModal.addEventListener('click', function(e){
+  if(e.target === logoutModal){
+    logoutModal.classList.remove('active');
+  }
+});
+
+// FILTER AND SEARCH LOGIC
+const filterBtns = document.querySelectorAll('.filter-btn');
+const searchInput = document.getElementById('searchInput');
+const cards = document.querySelectorAll('.announcement-card');
+const emptyState = document.getElementById('emptyState');
+
+let currentFilter = 'all';
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentFilter = btn.dataset.filter;
+    filterAnnouncements();
+  });
+});
+
+searchInput.addEventListener('input', filterAnnouncements);
+
+function filterAnnouncements() {
+  const query = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category;
+    const title = card.querySelector('h4').textContent.toLowerCase();
+    const text = card.querySelector('p').textContent.toLowerCase();
+
+    const matchesFilter = (currentFilter === 'all' || category === currentFilter);
+    const matchesSearch = (title.includes(query) || text.includes(query));
+
+    if (matchesFilter && matchesSearch) {
+      card.style.display = 'flex';
+      visibleCount++;
+    } else {
+      card.style.display = 'none';
+    }
+  });
+
+  if (visibleCount === 0) {
+    emptyState.classList.add('active');
+  } else {
+    emptyState.classList.remove('active');
+  }
+}
+</script>
+
+</body>
+</html>
